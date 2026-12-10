@@ -190,14 +190,20 @@ dialog img{width:100%;display:block;background:#e9edf3}
  </div>
 </div></section>
 
-<section class="band alt" id="lab"><div class="wrap split">
- <div>
-  <h2>Lab: een net 10"-rack</h2>
-  <p class="lead">Mini-pc's, switches en Raspberry Pi's netjes in een 10"-rack. Rackpanelen van 1U en 2U, die je een paar tiende millimeter op je eigen apparaat kunt laten afstemmen.</p>
-  <p>Zelf geprint in PETG of ASA, met de standaard rackgaten (h.o.h. 236,5 mm) en een plank met luchtsleuven.</p>
-  <a class="btn" style="color:var(--pet2)" href="#contact">Panel voor jouw apparaat aanvragen</a>
+<section class="band alt" id="lab"><div class="wrap">
+ <div class="split">
+  <div>
+   <h2>Lab: een net 10"-rack</h2>
+   <p class="lead">Mini-pc's, switches en Raspberry Pi's netjes in een 10"-rack. Een complete reeks panelen van 1U en 2U, die ik een paar tiende millimeter op jouw apparaat kan afstemmen.</p>
+  </div>
+  <ul class="rules">
+   <li>Alle panelen 254 mm breed, rackgaten h.o.h. 236,5 mm, met sleufgaten voor wat speling.</li>
+   <li>Geprint in PETG of ASA, met de voorkant op het bed voor een strak front.</li>
+   <li>Past ook in geprinte 10"-racks. Twijfel je? Stuur de maten van je rack mee.</li>
+  </ul>
  </div>
- <img src="img/rackpaneel.png" alt="CAD-render van het 2U-rackpaneel met plank" style="width:100%;border-radius:12px;background:#e9edf3">
+ <div class="grid" id="labgrid"></div>
+ <p style="margin-top:22px"><a class="btn" style="color:var(--pet2)" href="#contact">Paneel voor jouw apparaat aanvragen</a></p>
 </div></section>
 
 <section class="band scan" id="scan"><div class="wrap split">
@@ -251,18 +257,27 @@ dialog img{width:100%;display:block;background:#e9edf3}
 <script>
 {
 const P=[
- {id:"zigbee",tag:"Thuis",n:"Zigbee-stickhouder",img:"img/zigbee-houder.png",p:"€ 12,95",k:["Voor Sonoff ZBDongle-E, HA Connect ZBT-1 of jouw maat","Schroeven, magneten, tape of DIN-rail","Losse klik-clip voor DIN-rail + € 3"],d:"Houd je Zigbee-stick uit de buurt van de storing van je USB 3-poorten. De stick schuift er van boven in, met de antenne omhoog en de kabel onderuit."},
- {id:"sensor",tag:"Thuis",n:"Sensorkastje C3",img:"img/sensorkastje.png",p:"€ 14,95",k:["Voor ESP32-C3 SuperMini","Aparte kamer voor de temperatuursensor","Gaten voor PIR, lichtsensor en LED"],d:"Het kastje voor je ESPHome-sensor. De temperatuursensor zit in een eigen geventileerde kamer, zodat de ESP32 de meting niet opwarmt. Geleverd zonder elektronica."},
- {id:"rack",tag:"Lab",n:"10\"-rackpaneel 2U",img:"img/rackpaneel.png",p:"€ 34,95",k:["Voor Lenovo Tiny, HP Mini en Dell Micro","Plank van 185 mm met luchtsleuven","In één stuk geprint, PETG of ASA"],d:"Zet je 1L-mini-pc netjes in je 10\"-rack. De voorkant blijft vrij, zodat je bij de aan-knop en de USB-poorten kunt."}
+ {id:"zigbee",f:1,tag:"Thuis",n:"Zigbee-stickhouder",img:"img/zigbee-houder.png",p:"€ 12,95",k:["Voor Sonoff ZBDongle-E, HA Connect ZBT-1 of jouw maat","Schroeven, magneten, tape of DIN-rail","Losse klik-clip voor DIN-rail + € 3"],d:"Houd je Zigbee-stick uit de buurt van de storing van je USB 3-poorten. De stick schuift er van boven in, met de antenne omhoog en de kabel onderuit."},
+ {id:"sensor",f:1,tag:"Thuis",n:"Sensorkastje C3",img:"img/sensorkastje.png",p:"€ 14,95",k:["Voor ESP32-C3 SuperMini","Aparte kamer voor de temperatuursensor","Gaten voor PIR, lichtsensor en LED"],d:"Het kastje voor je ESPHome-sensor. De temperatuursensor zit in een eigen geventileerde kamer, zodat de ESP32 de meting niet opwarmt. Geleverd zonder elektronica."},
+ {id:"rack",f:1,tag:"Lab",n:"Mini-pc-paneel 2U",img:"img/rackpaneel.png",p:"€ 34,95",k:["Voor Lenovo Tiny, HP Mini en Dell Micro","Plank van 185 mm met luchtsleuven","In één stuk geprint, PETG of ASA"],d:"Zet je 1L-mini-pc netjes in je 10\"-rack. De voorkant blijft vrij, zodat je bij de aan-knop en de USB-poorten kunt."},
+ {id:"dell1u",tag:"Lab",n:"Dell OptiPlex Micro 1U",img:"img/rack-dell.png",p:"€ 29,95",k:["OptiPlex Micro in maar 1U","Plank van 185 mm met luchtsleuven","Achterstop, de pc schuift er zo in"],d:"Je Dell OptiPlex Micro in één rackhoogte. De pc schuift door het front op een plank met luchtsleuven en een stop aan de achterkant. De voorkant blijft vrij voor de aan-knop en de USB-poorten."},
+ {id:"pi5",tag:"Lab",n:"Raspberry Pi 5-paneel 1U",img:"img/rack-pi5.png",p:"€ 24,95",k:["Twee Pi 5's naast elkaar","Vastschroeven met M2.5 op stiften","Poorten bereikbaar aan de voorkant"],d:"Twee Raspberry Pi 5's in 1U, elk in een eigen vak. Je schroeft ze vast op de stiften, de poorten zitten achter een opening in het front."},
+ {id:"plank",tag:"Lab",n:"Plank 1U",img:"img/rack-plank.png",p:"€ 24,95",k:["Vlak 210 × 150 mm","9 luchtsleuven","Opstaande randen tegen afglijden"],d:"Voor je router, modem, switch of voeding. De sleuven laten warme lucht weg en de randen houden je apparaat op zijn plek. Tot ongeveer 2 kg."},
+ {id:"keystone",tag:"Lab",n:"Keystone-patchpaneel 1U",img:"img/rack-keystone.png",p:"€ 19,95",k:["12 poorten voor keystone-modules","RJ45, HDMI, USB: wat jij nodig hebt","Modules niet inbegrepen"],d:"Breng je netwerkkabels netjes naar voren. In elke opening klikt een standaard keystone-module, zoals RJ45, HDMI of USB."},
+ {id:"kabel",tag:"Lab",n:"Kabelmanagement 1U",img:"img/rack-kabel.png",p:"€ 17,95",k:["5 open kabelhaken","Kabels erin leggen, geen bandjes nodig","Netjes tussen switch en patchpaneel"],d:"Vijf open haken aan de voorkant houden je patchkabels op hun plek. Je legt de kabels er gewoon in."},
+ {id:"vent",tag:"Lab",n:"Ventilatiepaneel 1U",img:"img/rack-ventilatie.png",p:"€ 16,95",k:["20 luchtsleuven","Vult een lege plek en laat lucht door","Ook in andere kleuren"],d:"Dicht een lege plek in je rack af en laat toch warme lucht weg. Handig boven of onder een mini-pc."},
+ {id:"blind",tag:"Lab",n:"Blindpaneel 1U of 2U",img:"img/rack-blind.png",p:"vanaf € 14,95",k:["1U € 14,95, 2U € 19,95","Verstevigd met ribben aan de achterkant","Kleur naar keuze"],d:"Maak je rack af met een dicht paneel. Met ribben aan de achterkant, zodat het paneel strak blijft."}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
-$("grid").innerHTML=P.map(x=>`<article class="card"><img src="${x.img}" alt="CAD-render van ${esc(x.n)}" loading="lazy"><div class="in"><span class="tag">${x.tag}</span><h3>${esc(x.n)}</h3><ul>${x.k.map(k=>`<li>${esc(k)}</li>`).join("")}</ul><div class="row"><span class="price">${x.p}</span><button class="btn" type="button" data-id="${x.id}">Bekijken</button></div></div></article>`).join("");
+const card=x=>`<article class="card"><img src="${x.img}" alt="CAD-render van ${esc(x.n)}" loading="lazy"><div class="in"><span class="tag">${x.tag}</span><h3>${esc(x.n)}</h3><ul>${x.k.map(k=>`<li>${esc(k)}</li>`).join("")}</ul><div class="row"><span class="price">${x.p}</span><button class="btn" type="button" data-id="${x.id}">Bekijken</button></div></div></article>`;
+$("grid").innerHTML=P.filter(x=>x.f).map(card).join("");
+$("labgrid").innerHTML=P.filter(x=>x.tag==="Lab").map(card).join("");
 let cart=0,cur=null;
 try{cart=+localStorage.getItem("printstroom-site-mandje")||0}catch(e){}
 const showCart=()=>{$("cart").textContent="Mandje "+cart};showCart();
 const dlg=$("dlg");
-$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;cur=P.find(x=>x.id===b.dataset.id);$("di").src=cur.img;$("di").alt="CAD-render van "+cur.n;$("dt").textContent=cur.n+" · "+cur.p;$("dd").textContent=cur.d;$("ds").innerHTML=cur.k.map(k=>`<li>${esc(k)}</li>`).join("");if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
+document.addEventListener("click",e=>{if(!e.target.closest(".grid"))return;const b=e.target.closest("[data-id]");if(!b)return;cur=P.find(x=>x.id===b.dataset.id);$("di").src=cur.img;$("di").alt="CAD-render van "+cur.n;$("dt").textContent=cur.n+" · "+cur.p;$("dd").textContent=cur.d;$("ds").innerHTML=cur.k.map(k=>`<li>${esc(k)}</li>`).join("");if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
 $("dx").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 $("dadd").addEventListener("click",()=>{cart++;try{localStorage.setItem("printstroom-site-mandje",cart)}catch(e){}showCart();dlg.close()});
